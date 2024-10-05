@@ -1,0 +1,37 @@
+[gd_scene load_steps=6 format=3 uid="uid://bicsmgreahfk6"]
+
+[ext_resource type="Script" path="res://player.gd" id="1_2ivlk"]
+[ext_resource type="Texture2D" uid="uid://bphap4kuy633q" path="res://character.png" id="1_wuap1"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_uabog"]
+radius = 16.0
+
+[sub_resource type="QuadMesh" id="QuadMesh_d860a"]
+size = Vector2(500, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2cjr2"]
+size = Vector2(500, 20)
+
+[node name="Main" type="Node2D"]
+
+[node name="Player" type="CharacterBody2D" parent="."]
+position = Vector2(130, 157)
+script = ExtResource("1_2ivlk")
+
+[node name="Sprite2D" type="Sprite2D" parent="Player"]
+position = Vector2(0, -16)
+texture = ExtResource("1_wuap1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player"]
+position = Vector2(0, -16)
+shape = SubResource("CircleShape2D_uabog")
+
+[node name="Plaform" type="StaticBody2D" parent="."]
+position = Vector2(274, 303)
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="Plaform"]
+modulate = Color(0.423651, 0.423651, 0.423651, 1)
+mesh = SubResource("QuadMesh_d860a")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Plaform"]
+shape = SubResource("RectangleShape2D_2cjr2")
