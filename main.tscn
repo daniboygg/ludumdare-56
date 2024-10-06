@@ -161,6 +161,7 @@ camera = NodePath("../Camera2D")
 cauldroun = NodePath("../Cauldron")
 
 [node name="Cauldron" parent="." instance=ExtResource("5_6m7l8")]
+position = Vector2(237, 244)
 
 [node name="Node2D" type="Node2D" parent="."]
 
@@ -174,3 +175,5 @@ position = Vector2(-6, 270)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="FinishArea"]
 position = Vector2(-10, 2)
 shape = SubResource("CircleShape2D_24h4s")
+
+[connection signal="player_picked" from="Cauldron" to="Player" method="_on_cauldron_player_picked"]

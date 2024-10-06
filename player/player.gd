@@ -57,7 +57,7 @@ func _physics_process(delta: float) -> void:
 	
 	if is_cauldron_picked:
 		cauldroun.global_position.x = global_position.x
-		cauldroun.global_position.y = global_position.y - 32 - 16
+		cauldroun.global_position.y = global_position.y - 32
 		
 	if Input.is_action_just_pressed("ui_drop"):
 		drop_cauldron()
@@ -84,13 +84,11 @@ func drop_cauldron():
 	is_cauldron_picked = false
 	drop_timeout.start()
 
-func _on_area_2d_body_entered(body: Node2D) -> void:
-	if body != self:
-		return
-		
-	pick_cauldron()
-
 
 func _on_finish_area_entered(body: Node2D) -> void:
 	if is_cauldron_picked:
 		get_tree().quit()
+
+
+func _on_cauldron_player_picked() -> void:
+	pick_cauldron()
