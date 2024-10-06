@@ -13,10 +13,18 @@ size = Vector2(500, 20)
 size = Vector2(500, 20)
 
 [node name="Main" type="Node2D"]
+position = Vector2(-3, -403)
 
-[node name="Player" type="CharacterBody2D" parent="."]
-position = Vector2(130, 157)
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(127, 237)
+position_smoothing_enabled = true
+position_smoothing_speed = 15.0
+
+[node name="Player" type="CharacterBody2D" parent="." node_paths=PackedStringArray("camera")]
+position = Vector2(124, 252)
 script = ExtResource("1_2ivlk")
+camera = NodePath("../Camera2D")
+jump_velocity = -500.0
 
 [node name="Sprite2D" type="Sprite2D" parent="Player"]
 position = Vector2(0, -16)
@@ -34,4 +42,35 @@ modulate = Color(0.423651, 0.423651, 0.423651, 1)
 mesh = SubResource("QuadMesh_d860a")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Plaform"]
+shape = SubResource("RectangleShape2D_2cjr2")
+
+[node name="Plaform2" type="StaticBody2D" parent="."]
+position = Vector2(870, 301)
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="Plaform2"]
+modulate = Color(0.423651, 0.423651, 0.423651, 1)
+mesh = SubResource("QuadMesh_d860a")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Plaform2"]
+shape = SubResource("RectangleShape2D_2cjr2")
+
+[node name="Plaform3" type="StaticBody2D" parent="."]
+position = Vector2(1074, 228)
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="Plaform3"]
+modulate = Color(0.423651, 0.423651, 0.423651, 1)
+mesh = SubResource("QuadMesh_d860a")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Plaform3"]
+shape = SubResource("RectangleShape2D_2cjr2")
+one_way_collision = true
+
+[node name="Plaform4" type="StaticBody2D" parent="."]
+position = Vector2(1496, 131)
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="Plaform4"]
+modulate = Color(0.423651, 0.423651, 0.423651, 1)
+mesh = SubResource("QuadMesh_d860a")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Plaform4"]
 shape = SubResource("RectangleShape2D_2cjr2")
