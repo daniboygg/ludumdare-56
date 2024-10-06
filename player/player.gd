@@ -2,6 +2,7 @@ extends CharacterBody2D
 
 
 @export var camera: Camera2D
+@export var cauldroun: Cauldron
 @export var speed := 300.0
 @export var jump_velocity: float = -300.0
 
@@ -10,7 +11,6 @@ extends CharacterBody2D
 var can_trigger_coyote_time := true
 var already_jumped := false
 @onready var drop_timeout: Timer = $DropTimeout
-@onready var cauldroun: Node2D = $"../Cauldron"
 var is_cauldron_picked := false
 
 const HEIGHT := 360

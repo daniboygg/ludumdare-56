@@ -1,58 +1,11 @@
-[gd_scene load_steps=17 format=4 uid="uid://bicsmgreahfk6"]
+[gd_scene load_steps=10 format=4 uid="uid://bicsmgreahfk6"]
 
-[ext_resource type="Script" path="res://player.gd" id="1_2ivlk"]
-[ext_resource type="Texture2D" uid="uid://c3letyq6of1p8" path="res://clouds.png" id="1_exi54"]
-[ext_resource type="Texture2D" uid="uid://darqy2w7i7tth" path="res://background.png" id="1_pqrlk"]
-[ext_resource type="Texture2D" uid="uid://bphap4kuy633q" path="res://character.png" id="1_wuap1"]
-[ext_resource type="Script" path="res://cauldron.gd" id="3_385ru"]
-[ext_resource type="Texture2D" uid="uid://yu7w2h85s7kj" path="res://cauldroun.png" id="3_ql3da"]
-[ext_resource type="Texture2D" uid="uid://x7xxy6ky2eky" path="res://clouds1.png" id="4_gd15d"]
+[ext_resource type="Texture2D" uid="uid://c3letyq6of1p8" path="res://background/clouds.png" id="1_exi54"]
+[ext_resource type="Texture2D" uid="uid://darqy2w7i7tth" path="res://background/background.png" id="1_pqrlk"]
+[ext_resource type="PackedScene" uid="uid://hil4tgkakgvh" path="res://player/player.tscn" id="4_3c5ts"]
+[ext_resource type="Texture2D" uid="uid://x7xxy6ky2eky" path="res://background/clouds1.png" id="4_gd15d"]
+[ext_resource type="PackedScene" uid="uid://df60wf70epd2v" path="res://objects/cauldron/cauldron.tscn" id="5_6m7l8"]
 [ext_resource type="Texture2D" uid="uid://bxhmp0mgot2cm" path="res://4x4.png" id="8_byqi8"]
-
-[sub_resource type="Animation" id="Animation_77d55"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:scale")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(1, 1)]
-}
-
-[sub_resource type="Animation" id="Animation_5a0s8"]
-resource_name = "move"
-length = 0.6
-loop_mode = 1
-step = 0.05
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:scale")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.15, 0.3, 0.45, 0.6),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
-"update": 0,
-"values": [Vector2(1, 1), Vector2(0.901, 1.05), Vector2(1, 1), Vector2(1.104, 0.9), Vector2(1, 1)]
-}
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_ciyxy"]
-_data = {
-"RESET": SubResource("Animation_77d55"),
-"move": SubResource("Animation_5a0s8")
-}
-
-[sub_resource type="CircleShape2D" id="CircleShape2D_uabog"]
-radius = 16.0
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_hmfq0"]
-size = Vector2(40, 32)
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_8ffop"]
 texture = ExtResource("8_byqi8")
@@ -202,49 +155,12 @@ position = Vector2(320, 180)
 position_smoothing_enabled = true
 position_smoothing_speed = 15.0
 
-[node name="Player" type="CharacterBody2D" parent="." node_paths=PackedStringArray("camera") groups=["player"]]
-position = Vector2(60, 289)
-script = ExtResource("1_2ivlk")
+[node name="Player" parent="." node_paths=PackedStringArray("camera", "cauldroun") instance=ExtResource("4_3c5ts")]
+position = Vector2(51, 293)
 camera = NodePath("../Camera2D")
-speed = 200.0
+cauldroun = NodePath("../Cauldron")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="Player"]
-libraries = {
-"": SubResource("AnimationLibrary_ciyxy")
-}
-
-[node name="CoyoteTimer" type="Timer" parent="Player"]
-wait_time = 0.2
-one_shot = true
-
-[node name="DropTimeout" type="Timer" parent="Player"]
-wait_time = 0.5
-one_shot = true
-
-[node name="Sprite2D" type="Sprite2D" parent="Player"]
-position = Vector2(0, -16)
-texture = ExtResource("1_wuap1")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Player"]
-position = Vector2(0, -16)
-shape = SubResource("CircleShape2D_uabog")
-
-[node name="Cauldron" type="CharacterBody2D" parent="."]
-position = Vector2(1204, 248)
-collision_layer = 2
-collision_mask = 2
-script = ExtResource("3_385ru")
-
-[node name="Sprite2D" type="Sprite2D" parent="Cauldron"]
-texture = ExtResource("3_ql3da")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Cauldron"]
-shape = SubResource("RectangleShape2D_hmfq0")
-
-[node name="Area2D" type="Area2D" parent="Cauldron"]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Cauldron/Area2D"]
-shape = SubResource("RectangleShape2D_hmfq0")
+[node name="Cauldron" parent="." instance=ExtResource("5_6m7l8")]
 
 [node name="Node2D" type="Node2D" parent="."]
 
@@ -258,6 +174,3 @@ position = Vector2(-6, 270)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="FinishArea"]
 position = Vector2(-10, 2)
 shape = SubResource("CircleShape2D_24h4s")
-
-[connection signal="body_entered" from="Cauldron/Area2D" to="Player" method="_on_area_2d_body_entered"]
-[connection signal="body_entered" from="FinishArea" to="Player" method="_on_finish_area_entered"]

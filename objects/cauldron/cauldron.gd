@@ -1,4 +1,7 @@
+class_name Cauldron
 extends CharacterBody2D
+
+signal picked
 
 var is_picked_up := false
 

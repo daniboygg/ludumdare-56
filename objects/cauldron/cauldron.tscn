@@ -1,0 +1,24 @@
+[gd_scene load_steps=4 format=3 uid="uid://df60wf70epd2v"]
+
+[ext_resource type="Script" path="res://objects/cauldron/cauldron.gd" id="1_yqu8i"]
+[ext_resource type="Texture2D" uid="uid://yu7w2h85s7kj" path="res://objects/cauldron/cauldroun.png" id="2_n060h"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hmfq0"]
+size = Vector2(40, 32)
+
+[node name="Cauldron" type="CharacterBody2D"]
+position = Vector2(1204, 248)
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("1_yqu8i")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_n060h")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_hmfq0")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("RectangleShape2D_hmfq0")

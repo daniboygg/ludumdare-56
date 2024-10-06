@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bv4vk5n3pe5qf"
-path="res://.godot/imported/rainbow.png-931ebf2b82f6932b9480c71ad470d311.ctex"
+uid="uid://yu7w2h85s7kj"
+path="res://.godot/imported/cauldroun.png-1f6fefc5592b1b6f30677e5431bfb5d9.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://rainbow.png"
-dest_files=["res://.godot/imported/rainbow.png-931ebf2b82f6932b9480c71ad470d311.ctex"]
+source_file="res://objects/cauldron/cauldroun.png"
+dest_files=["res://.godot/imported/cauldroun.png-1f6fefc5592b1b6f30677e5431bfb5d9.ctex"]
 
 [params]
 
