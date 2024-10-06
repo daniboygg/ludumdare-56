@@ -2,7 +2,7 @@ extends CharacterBody2D
 
 
 @export var camera: Camera2D
-@export var cauldroun: Cauldron
+@export var cauldron: Cauldron
 @export var speed := 300.0
 @export var jump_velocity: float = -300.0
 
@@ -54,10 +54,7 @@ func _physics_process(delta: float) -> void:
 		animation_player.stop()
 
 	move_and_slide()
-	
-	if is_cauldron_picked:
-		cauldroun.global_position.x = global_position.x
-		cauldroun.global_position.y = global_position.y - 32
+	move_cauldron_if_needed()
 		
 	if Input.is_action_just_pressed("ui_drop"):
 		drop_cauldron()
@@ -68,21 +65,29 @@ func _physics_process(delta: float) -> void:
 func is_on_coyote_floor():
 	return is_on_floor() or (coyote_timer.time_left > 0 and not already_jumped)
 
+
 func move_camera():
 	camera.global_position.x = global_position.x + WIDTH / 5
 	camera.global_position.y = global_position.y - HEIGHT / 5
-	
+
+
 func pick_cauldron():
 	if not drop_timeout.is_stopped():
 		return
-	cauldroun.is_picked_up = true
+	cauldron.is_picked_up = true
 	is_cauldron_picked = true
 	
 	
 func drop_cauldron():
-	cauldroun.is_picked_up = false
+	cauldron.is_picked_up = false
 	is_cauldron_picked = false
 	drop_timeout.start()
+
+
+func move_cauldron_if_needed():
+	if is_cauldron_picked:
+		cauldron.global_position.x = global_position.x
+		cauldron.global_position.y = global_position.y - 32
 
 
 func _on_finish_area_entered(body: Node2D) -> void:
@@ -90,5 +95,6 @@ func _on_finish_area_entered(body: Node2D) -> void:
 		get_tree().quit()
 
 
-func _on_cauldron_player_picked() -> void:
-	pick_cauldron()
+func _on_cauldron_picked(body: Variant) -> void:
+	if body == self:
+		pick_cauldron()

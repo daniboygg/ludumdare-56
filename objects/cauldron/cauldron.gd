@@ -1,7 +1,7 @@
 class_name Cauldron
 extends CharacterBody2D
 
-signal player_picked
+signal picked(body)
 
 var is_picked_up := false
 
@@ -17,8 +17,6 @@ func _physics_process(delta: float) -> void:
 
 
 func _on_area_2d_body_entered(body: Node2D) -> void:
-	var player := get_tree().get_nodes_in_group("player")
-	assert(len(player) == 1)
-	if body == player[0]:
-		player_picked.emit()
+	if not is_picked_up:
+		picked.emit(body)
 	
