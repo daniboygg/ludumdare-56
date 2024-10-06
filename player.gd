@@ -75,7 +75,6 @@ func move_camera():
 func pick_cauldron():
 	if not drop_timeout.is_stopped():
 		return
-	print("picked")
 	cauldroun.is_picked_up = true
 	is_cauldron_picked = true
 	
@@ -84,17 +83,12 @@ func drop_cauldron():
 	cauldroun.is_picked_up = false
 	is_cauldron_picked = false
 	drop_timeout.start()
-	print("drop")
 
 func _on_area_2d_body_entered(body: Node2D) -> void:
 	if body != self:
 		return
 		
 	pick_cauldron()
-
-
-func _on_drop_timeout_timeout() -> void:
-	print("timeout")
 
 
 func _on_finish_area_entered(body: Node2D) -> void:

@@ -259,6 +259,5 @@ position = Vector2(-6, 270)
 position = Vector2(-10, 2)
 shape = SubResource("CircleShape2D_24h4s")
 
-[connection signal="timeout" from="Player/DropTimeout" to="Player" method="_on_drop_timeout_timeout"]
 [connection signal="body_entered" from="Cauldron/Area2D" to="Player" method="_on_area_2d_body_entered"]
 [connection signal="body_entered" from="FinishArea" to="Player" method="_on_finish_area_entered"]
