@@ -1,0 +1,12 @@
+extends CharacterBody2D
+
+var is_picked_up := false
+
+func _physics_process(delta: float) -> void:
+	if is_picked_up:
+		return
+		
+	if not is_on_floor():
+		velocity += get_gravity() * delta
+		
+	move_and_slide()

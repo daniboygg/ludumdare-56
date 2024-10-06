@@ -1,7 +1,9 @@
-[gd_scene load_steps=6 format=3 uid="uid://bicsmgreahfk6"]
+[gd_scene load_steps=9 format=3 uid="uid://bicsmgreahfk6"]
 
 [ext_resource type="Script" path="res://player.gd" id="1_2ivlk"]
 [ext_resource type="Texture2D" uid="uid://bphap4kuy633q" path="res://character.png" id="1_wuap1"]
+[ext_resource type="Script" path="res://cauldron.gd" id="3_385ru"]
+[ext_resource type="Texture2D" uid="uid://yu7w2h85s7kj" path="res://cauldroun.png" id="3_ql3da"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_uabog"]
 radius = 16.0
@@ -12,19 +14,29 @@ size = Vector2(500, 20)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2cjr2"]
 size = Vector2(500, 20)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hmfq0"]
+size = Vector2(40, 32)
+
 [node name="Main" type="Node2D"]
-position = Vector2(-3, -403)
+texture_filter = 1
+
+[node name="Parallax2D" type="Parallax2D" parent="."]
+scroll_offset = Vector2(320, 180)
 
 [node name="Camera2D" type="Camera2D" parent="."]
-position = Vector2(127, 237)
+position = Vector2(320, 180)
 position_smoothing_enabled = true
 position_smoothing_speed = 15.0
 
-[node name="Player" type="CharacterBody2D" parent="." node_paths=PackedStringArray("camera")]
-position = Vector2(124, 252)
+[node name="Player" type="CharacterBody2D" parent="." node_paths=PackedStringArray("camera") groups=["player"]]
+position = Vector2(168, 285)
 script = ExtResource("1_2ivlk")
 camera = NodePath("../Camera2D")
 jump_velocity = -500.0
+
+[node name="DropTimeout" type="Timer" parent="Player"]
+wait_time = 2.0
+one_shot = true
 
 [node name="Sprite2D" type="Sprite2D" parent="Player"]
 position = Vector2(0, -16)
@@ -36,6 +48,7 @@ shape = SubResource("CircleShape2D_uabog")
 
 [node name="Plaform" type="StaticBody2D" parent="."]
 position = Vector2(274, 303)
+collision_layer = 3
 
 [node name="MeshInstance2D" type="MeshInstance2D" parent="Plaform"]
 modulate = Color(0.423651, 0.423651, 0.423651, 1)
@@ -46,6 +59,7 @@ shape = SubResource("RectangleShape2D_2cjr2")
 
 [node name="Plaform2" type="StaticBody2D" parent="."]
 position = Vector2(870, 301)
+collision_layer = 3
 
 [node name="MeshInstance2D" type="MeshInstance2D" parent="Plaform2"]
 modulate = Color(0.423651, 0.423651, 0.423651, 1)
@@ -54,23 +68,22 @@ mesh = SubResource("QuadMesh_d860a")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Plaform2"]
 shape = SubResource("RectangleShape2D_2cjr2")
 
-[node name="Plaform3" type="StaticBody2D" parent="."]
-position = Vector2(1074, 228)
+[node name="Cauldron" type="CharacterBody2D" parent="."]
+position = Vector2(461, 236)
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("3_385ru")
 
-[node name="MeshInstance2D" type="MeshInstance2D" parent="Plaform3"]
-modulate = Color(0.423651, 0.423651, 0.423651, 1)
-mesh = SubResource("QuadMesh_d860a")
+[node name="Sprite2D" type="Sprite2D" parent="Cauldron"]
+texture = ExtResource("3_ql3da")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Plaform3"]
-shape = SubResource("RectangleShape2D_2cjr2")
-one_way_collision = true
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Cauldron"]
+shape = SubResource("RectangleShape2D_hmfq0")
 
-[node name="Plaform4" type="StaticBody2D" parent="."]
-position = Vector2(1496, 131)
+[node name="Area2D" type="Area2D" parent="Cauldron"]
 
-[node name="MeshInstance2D" type="MeshInstance2D" parent="Plaform4"]
-modulate = Color(0.423651, 0.423651, 0.423651, 1)
-mesh = SubResource("QuadMesh_d860a")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Cauldron/Area2D"]
+shape = SubResource("RectangleShape2D_hmfq0")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Plaform4"]
-shape = SubResource("RectangleShape2D_2cjr2")
+[connection signal="timeout" from="Player/DropTimeout" to="Player" method="_on_drop_timeout_timeout"]
+[connection signal="body_entered" from="Cauldron/Area2D" to="Player" method="_on_area_2d_body_entered"]

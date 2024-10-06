@@ -5,6 +5,10 @@ extends CharacterBody2D
 @export var speed := 300.0
 @export var jump_velocity: float = -300.0
 
+@onready var drop_timeout: Timer = $DropTimeout
+@onready var cauldroun: Node2D = $"../Cauldron"
+var is_cauldron_picked := false
+
 const HEIGHT := 360
 const WIDTH := 640
 
@@ -34,7 +38,35 @@ func _physics_process(delta: float) -> void:
 
 	move_and_slide()
 	
+	if is_cauldron_picked:
+		cauldroun.global_position.x = global_position.x
+		cauldroun.global_position.y = global_position.y - 32 - 16
+		
+	if Input.is_action_just_pressed("ui_drop"):
+		drop_cauldron()
+	
 
 func move_camera():
-	camera.global_position.x = self.global_position.x + WIDTH / 5
-	camera.global_position.y = self.global_position.y - HEIGHT / 5
+	camera.global_position.x = global_position.x + WIDTH / 5
+	camera.global_position.y = global_position.y - HEIGHT / 5
+	
+func pick_cauldron():
+	if not drop_timeout.is_stopped():
+		return
+	cauldroun.is_picked_up = true
+	is_cauldron_picked = true
+	
+	
+func drop_cauldron():
+	cauldroun.is_picked_up = false
+	is_cauldron_picked = false
+	drop_timeout.start()
+
+func _on_area_2d_body_entered(body: Node2D) -> void:
+	if body != self:
+		return
+	pick_cauldron()
+
+
+func _on_drop_timeout_timeout() -> void:
+	print("timeout")
