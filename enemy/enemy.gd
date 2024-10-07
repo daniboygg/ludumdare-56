@@ -13,7 +13,6 @@ var already_jumped := false
 @onready var cpu_particles_2d: CPUParticles2D = $CPUParticles2D
 
 @onready var label: Label = $Debug/Label
-@onready var line_2d: Line2D = $Debug/Line2D
 
 @onready var knockback_timeout: Timer = $knockbackTimeout
 

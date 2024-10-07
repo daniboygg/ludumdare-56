@@ -21,11 +21,11 @@ tile_set = ExtResource("2_l8t8f")
 position = Vector2(1393, 119)
 
 [node name="Player" parent="." node_paths=PackedStringArray("cauldron", "finish") instance=ExtResource("4_bdv40")]
-position = Vector2(2528, 220)
+position = Vector2(46, 288)
 cauldron = NodePath("../Cauldron")
 finish = NodePath("../FinishPlayer")
 
-[node name="Enemy" parent="." node_paths=PackedStringArray("cauldron", "finish") groups=["enemy"] instance=ExtResource("5_xjprp")]
+[node name="Enemy" parent="." node_paths=PackedStringArray("cauldron", "finish") instance=ExtResource("5_xjprp")]
 position = Vector2(2698, 271)
 cauldron = NodePath("../Cauldron")
 finish = NodePath("../FinishEnemy")
