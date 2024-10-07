@@ -1,11 +1,68 @@
-[gd_scene load_steps=5 format=3 uid="uid://bicsmgreahfk6"]
+[gd_scene load_steps=3 format=3 uid="uid://rmasvtc85708"]
 
-[ext_resource type="Script" path="res://main.gd" id="1_qgfhj"]
-[ext_resource type="PackedScene" uid="uid://byuil73wpihyf" path="res://levels/level_1.tscn" id="2_uc5b5"]
-[ext_resource type="PackedScene" uid="uid://cvfe04d681m6b" path="res://levels/level_2.tscn" id="3_yutsa"]
-[ext_resource type="PackedScene" uid="uid://jenkm8ced2km" path="res://levels/level_3.tscn" id="4_g0sov"]
+[ext_resource type="Script" path="res://main.gd" id="1_xc5j1"]
+[ext_resource type="PackedScene" uid="uid://byuil73wpihyf" path="res://levels/level_1.tscn" id="2_6v76c"]
 
-[node name="Main" type="Node2D"]
-texture_filter = 1
-script = ExtResource("1_qgfhj")
-levels = Array[PackedScene]([ExtResource("2_uc5b5"), ExtResource("3_yutsa"), ExtResource("4_g0sov")])
+[node name="Main" type="Node"]
+script = ExtResource("1_xc5j1")
+levels = Array[PackedScene]([ExtResource("2_6v76c"), ExtResource("2_6v76c")])
+
+[node name="MessageTimeout" type="Timer" parent="."]
+wait_time = 5.0
+one_shot = true
+
+[node name="World" type="Node2D" parent="."]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="UI" type="Control" parent="CanvasLayer"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/UI"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 10
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/UI/MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="CanvasLayer/UI/MarginContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 16
+text = "COINS: 100"
+
+[node name="EndGameMessage" type="CenterContainer" parent="CanvasLayer/UI"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="CanvasLayer/UI/EndGameMessage"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 64
+text = "YOU WIN"
+
+[connection signal="timeout" from="MessageTimeout" to="." method="_on_message_timeout_timeout"]

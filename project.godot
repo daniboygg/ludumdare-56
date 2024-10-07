@@ -32,6 +32,11 @@ window/stretch/scale_mode="integer"
 
 player=""
 
+[gui]
+
+theme/custom="res://theme.tres"
+theme/custom_font="res://Rockboxcond12.ttf"
+
 [input]
 
 ui_left={

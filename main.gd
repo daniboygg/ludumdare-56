@@ -1,6 +1,11 @@
-extends Node2D
+extends Node
 
 @export var levels: Array[PackedScene]
+
+@onready var message_timeout: Timer = $MessageTimeout
+@onready var world: Node2D = $World
+@onready var label: Label = %Label
+@onready var end_game_message: CenterContainer = %EndGameMessage
 
 var current := -1
 var current_instance: Node = null
@@ -11,10 +16,8 @@ func _ready() -> void:
 	
 	Globals.win.connect(_on_win)
 	Globals.lose.connect(_on_lose)
-
-
-func _process(delta: float) -> void:
-	pass
+	
+	end_game_message.visible = false
 
 
 func next_scene():
@@ -22,21 +25,30 @@ func next_scene():
 	if current >= len(levels):
 		get_tree().quit()
 		return
-		
+	
 	var level = levels[current]
 	var new_instance = level.instantiate()
 	
 	if current_instance:
-		call_deferred("remove_child", current_instance)
+		world.call_deferred("remove_child", current_instance)
 		current_instance.call_deferred("queue_free")
 		
-	call_deferred("add_child", new_instance)
+	world.call_deferred("add_child", new_instance)
 	
 	current_instance = new_instance
+	end_game_message.visible = false
 	
 
 func _on_win():
-	next_scene()
+	label.text = "YOU WIN"
+	end_game_message.visible = true
+	message_timeout.start()
 	
 func _on_lose():
-	_on_win()
+	label.text = "YOU LOSE"
+	end_game_message.visible = true
+	message_timeout.start()
+
+
+func _on_message_timeout_timeout() -> void:
+	next_scene()

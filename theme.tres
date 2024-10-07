@@ -1,0 +1,8 @@
+[gd_resource type="Theme" load_steps=2 format=3 uid="uid://csnqpprk3ctey"]
+
+[ext_resource type="FontFile" uid="uid://1aq11x5u36gl" path="res://Rockboxcond12.ttf" id="1_h8ihm"]
+
+[resource]
+Label/constants/outline_size = 5
+Label/font_sizes/font_size = 16
+Label/fonts/font = ExtResource("1_h8ihm")
