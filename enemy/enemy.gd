@@ -57,8 +57,11 @@ func chase_finish():
 
 
 func move(direction: Vector2):
+	var handicap := 1.0
+	if is_cauldron_picked:
+		handicap = 0.8
 	if direction.x:
-		velocity.x = direction.x * speed
+		velocity.x = direction.x * speed * handicap
 	else:
 		velocity.x = move_toward(velocity.x, 0, speed)
 	label.text = "%s" % round(velocity.x)

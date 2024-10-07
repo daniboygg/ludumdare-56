@@ -17,7 +17,7 @@ tile_map_data = PackedByteArray("AAAnABkAAAACAAIAAAAnABgAAAACAAEAAAAnABcAAAACAAE
 tile_set = ExtResource("1_q3jsi")
 
 [node name="Cauldron" parent="." instance=ExtResource("3_0gmk5")]
-position = Vector2(446, 267)
+position = Vector2(416, 268)
 
 [node name="Player" parent="." node_paths=PackedStringArray("cauldron", "finish") instance=ExtResource("4_7pt8x")]
 position = Vector2(40, 269)
