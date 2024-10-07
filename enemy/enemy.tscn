@@ -25,4 +25,11 @@ texture = ExtResource("1_tquk0")
 position = Vector2(0, -11)
 shape = SubResource("CircleShape2D_bb56e")
 
+[node name="Label" type="Label" parent="."]
+offset_left = -19.0
+offset_top = -57.0
+offset_right = 21.0
+offset_bottom = -34.0
+text = "asdf"
+
 [connection signal="timeout" from="RandomJump" to="." method="_on_random_jump_timeout"]

@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3 uid="uid://m0lf8q6tkwo"]
+
+[ext_resource type="Script" path="res://objects/finish_zone/finish_zone.gd" id="1_u7hqd"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_24h4s"]
+radius = 41.4367
+
+[node name="FinishZone" type="Node2D"]
+script = ExtResource("1_u7hqd")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("CircleShape2D_24h4s")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

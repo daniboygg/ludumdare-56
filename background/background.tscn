@@ -1,0 +1,34 @@
+[gd_scene load_steps=4 format=3 uid="uid://dhwjlg1giu2se"]
+
+[ext_resource type="Texture2D" uid="uid://darqy2w7i7tth" path="res://background/background.png" id="1_sr87d"]
+[ext_resource type="Texture2D" uid="uid://c3letyq6of1p8" path="res://background/clouds.png" id="2_l7p78"]
+[ext_resource type="Texture2D" uid="uid://x7xxy6ky2eky" path="res://background/clouds1.png" id="3_o3et6"]
+
+[node name="Background" type="Node2D"]
+
+[node name="ParallaxBG" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0, 0)
+scroll_offset = Vector2(0, 180)
+repeat_size = Vector2(640, 0)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBG"]
+texture = ExtResource("1_sr87d")
+
+[node name="ParallaxClouds" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.5, 0.5)
+scroll_offset = Vector2(0, 180)
+repeat_size = Vector2(640, 0)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxClouds"]
+texture = ExtResource("2_l7p78")
+
+[node name="ParallaxClouds2" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.8, 0.8)
+scroll_offset = Vector2(0, 180)
+repeat_size = Vector2(640, 0)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxClouds2"]
+texture = ExtResource("3_o3et6")

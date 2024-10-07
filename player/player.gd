@@ -1,17 +1,18 @@
 extends CharacterBody2D
 
-
-@export var camera: Camera2D
 @export var cauldron: Cauldron
+@export var finish: FinishZone
 @export var speed := 300.0
 @export var jump_velocity: float = -300.0
 
+@onready var camera: Camera2D = $Camera2D
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 @onready var coyote_timer: Timer = $CoyoteTimer
 var can_trigger_coyote_time := true
 var already_jumped := false
 @onready var drop_timeout: Timer = $DropTimeout
 var is_cauldron_picked := false
+@onready var label: Label = $Label
 
 const HEIGHT := 360
 const WIDTH := 640
@@ -22,6 +23,10 @@ func _ready() -> void:
 	assert(camera != null, "You must set a camera")
 	move_camera()
 	initial_post = global_position
+	assert(finish)
+	finish.reached.connect(_on_finish_entered)
+	cauldron.picked.connect(_on_cauldron_picked)
+	
 
 func _process(delta: float) -> void:
 	move_camera()
@@ -52,6 +57,7 @@ func _physics_process(delta: float) -> void:
 	else:
 		velocity.x = move_toward(velocity.x, 0, speed)
 		animation_player.stop()
+	label.text = "%s" % round(velocity.x)
 
 	move_and_slide()
 	move_cauldron_if_needed()
@@ -90,9 +96,9 @@ func move_cauldron_if_needed():
 		cauldron.global_position.y = global_position.y - 32
 
 
-func _on_finish_area_entered(body: Node2D) -> void:
+func _on_finish_entered(body: Node2D) -> void:
 	if is_cauldron_picked:
-		get_tree().quit()
+		Globals.win.emit()
 
 
 func _on_cauldron_picked(body: Variant) -> void:

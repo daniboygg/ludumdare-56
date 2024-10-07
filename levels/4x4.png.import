@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bxhmp0mgot2cm"
-path="res://.godot/imported/4x4.png-7cf28ffcb4af137c13794166bff05710.ctex"
+path="res://.godot/imported/4x4.png-b5ef69340fad7349117bae0ef0d274c9.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://4x4.png"
-dest_files=["res://.godot/imported/4x4.png-7cf28ffcb4af137c13794166bff05710.ctex"]
+source_file="res://levels/4x4.png"
+dest_files=["res://.godot/imported/4x4.png-b5ef69340fad7349117bae0ef0d274c9.ctex"]
 
 [params]
 

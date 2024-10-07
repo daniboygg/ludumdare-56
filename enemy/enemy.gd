@@ -1,13 +1,14 @@
 class_name Enemy
 extends CharacterBody2D
 
-@export var speed := 100.0
+@export var speed := 200.0
 @export var jump_velocity: float = -300.0
 @export var cauldron: Cauldron
-@export var finish: Area2D
+@export var finish: FinishZone
 
 @onready var random_jump: Timer = $RandomJump
 @onready var drop_timeout: Timer = $DropTimeout
+@onready var label: Label = $Label
 
 var schedule_jump := false
 var is_cauldron_picked := false
@@ -18,14 +19,16 @@ var state: EnemyState = EnemyState.CHASING_CAULDRON
 func _ready() -> void:
 	random_jump.wait_time = randf_range(1.0, 3.0)
 	random_jump.start()
-
+	assert(finish)
+	finish.reached.connect(_on_finish_entered)
+	cauldron.picked.connect(_on_cauldron_picked)
 
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 
-	if schedule_jump and is_on_floor():
+	if schedule_jump: # and is_on_floor():
 		velocity.y = jump_velocity
 		schedule_jump = false
 		random_jump.wait_time = randf_range(0.0, 5.0)
@@ -45,18 +48,20 @@ func _physics_process(delta: float) -> void:
 
 func chase_cauldron():
 	var direction := global_position.direction_to(cauldron.global_position)
-	if direction.x:
-		velocity.x = direction.x * speed
-	else:
-		velocity.x = move_toward(velocity.x, 0, speed)
+	move(direction)
 	
 
 func chase_finish():
 	var direction := global_position.direction_to(finish.global_position)
+	move(direction)
+
+
+func move(direction: Vector2):
 	if direction.x:
 		velocity.x = direction.x * speed
 	else:
 		velocity.x = move_toward(velocity.x, 0, speed)
+	label.text = "%s" % round(velocity.x)
 
 
 func pick_cauldron():
@@ -88,6 +93,11 @@ func get_player() -> CharacterBody2D:
 
 func _on_random_jump_timeout() -> void:
 	schedule_jump = true
+
+
+func _on_finish_entered(body: Node2D) -> void:
+	if is_cauldron_picked:
+		Globals.lose.emit()
 
 
 func _on_cauldron_picked(body: Variant) -> void:
