@@ -99,7 +99,7 @@ func knockback(direction: Vector2):
 func move(direction: Vector2):
 	var handicap := 1.0
 	if is_cauldron_picked:
-		handicap = 0.6
+		handicap = 0.7
 
 	if knockback_timeout.time_left == 0:
 		if direction.x:

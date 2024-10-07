@@ -14,6 +14,7 @@ signal picked(body)
 
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 @onready var cpu_particles_2d: CPUParticles2D = $CPUParticles2D
+@onready var audio_stream_player: AudioStreamPlayer = $AudioStreamPlayer
 @onready var sprite_2d: Sprite2D = $Sprite2D
 @onready var money_label: Label = $Sprite2D/MoneyLabel
 
@@ -51,6 +52,8 @@ func lose_money():
 		money -= 10
 		var tween = create_tween()
 		tween.tween_method(set_money_label, old_money, money, 0.3)
+		audio_stream_player.pitch_scale = randf_range(0.8, 1)
+		audio_stream_player.play()
 		
 	if money <= initial_money/2:
 		sprite_2d.frame = 1

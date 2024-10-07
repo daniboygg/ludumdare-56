@@ -77,13 +77,17 @@ func move_camera():
 func move():
 	if knockback_timeout.time_left > 0:
 		return
+		
+	var handicap := 1.0
+	if is_cauldron_picked:
+		handicap = 0.7
 	
 	# Get the input direction and handle the movement/deceleration.
 	# As good practice, you should replace UI actions with custom gameplay actions.
 	var direction := Input.get_axis("ui_left", "ui_right")
 	if direction:
 		animation_player.play("move")
-		velocity.x = direction * speed
+		velocity.x = direction * speed * handicap
 	else:
 		velocity.x = move_toward(velocity.x, 0, speed)
 		animation_player.stop()
@@ -133,6 +137,7 @@ func get_enemy() -> Enemy:
 
 func _on_finish_entered(body: Node2D) -> void:
 	if is_cauldron_picked:
+		Globals.money = cauldron.money
 		Globals.win.emit()
 
 

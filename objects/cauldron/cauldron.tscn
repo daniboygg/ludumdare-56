@@ -1,8 +1,9 @@
-[gd_scene load_steps=10 format=3 uid="uid://df60wf70epd2v"]
+[gd_scene load_steps=11 format=3 uid="uid://df60wf70epd2v"]
 
 [ext_resource type="Script" path="res://objects/cauldron/cauldron.gd" id="1_yqu8i"]
 [ext_resource type="Texture2D" uid="uid://yu7w2h85s7kj" path="res://objects/cauldron/cauldroun.png" id="2_n060h"]
 [ext_resource type="PackedScene" uid="uid://b6oc0ug6bxrmv" path="res://fx/fx_coins.tscn" id="3_3il5l"]
+[ext_resource type="AudioStream" uid="uid://dmqcgwq03cx8i" path="res://objects/cauldron/coins.wav" id="3_q4wst"]
 
 [sub_resource type="Animation" id="Animation_j1jd1"]
 length = 0.001
@@ -104,6 +105,11 @@ libraries = {
 [node name="CPUParticles2D" parent="." instance=ExtResource("3_3il5l")]
 position = Vector2(0, -16)
 amount = 10
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_q4wst")
+pitch_scale = 0.8
+bus = &"fx"
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 position = Vector2(0, -16)

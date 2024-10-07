@@ -52,3 +52,14 @@ repeat_times = 3
 [node name="Sprite2D" type="Sprite2D" parent="ParallaxMiddle"]
 texture = ExtResource("5_q43vd")
 offset = Vector2(0, 150)
+
+[node name="ParallaxMiddle2" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.6, 0.6)
+repeat_size = Vector2(40, 10)
+repeat_times = 32
+
+[node name="ColorRect" type="ColorRect" parent="ParallaxMiddle2"]
+offset_top = 400.0
+offset_right = 400.0
+offset_bottom = 420.0
+color = Color(0.231373, 0.678431, 0.509804, 1)
