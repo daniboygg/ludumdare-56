@@ -1,7 +1,7 @@
 [gd_scene load_steps=8 format=4 uid="uid://cvfe04d681m6b"]
 
 [ext_resource type="PackedScene" uid="uid://dhwjlg1giu2se" path="res://background/background.tscn" id="1_l2rhn"]
-[ext_resource type="TileSet" uid="uid://djsex2n36wqes" path="res://levels/tileset.tres" id="2_alcit"]
+[ext_resource type="TileSet" uid="uid://djsex2n36wqes" path="res://levels/tileset_old.tres" id="2_alcit"]
 [ext_resource type="PackedScene" uid="uid://df60wf70epd2v" path="res://objects/cauldron/cauldron.tscn" id="3_amfqe"]
 [ext_resource type="PackedScene" uid="uid://hil4tgkakgvh" path="res://player/player.tscn" id="4_k2aca"]
 [ext_resource type="PackedScene" uid="uid://bli0seor3n5c2" path="res://enemy/enemy.tscn" id="5_4facx"]

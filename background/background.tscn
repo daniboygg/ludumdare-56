@@ -1,8 +1,10 @@
-[gd_scene load_steps=4 format=3 uid="uid://dhwjlg1giu2se"]
+[gd_scene load_steps=6 format=3 uid="uid://dhwjlg1giu2se"]
 
 [ext_resource type="Texture2D" uid="uid://darqy2w7i7tth" path="res://background/background.png" id="1_sr87d"]
-[ext_resource type="Texture2D" uid="uid://c3letyq6of1p8" path="res://background/clouds.png" id="2_l7p78"]
-[ext_resource type="Texture2D" uid="uid://x7xxy6ky2eky" path="res://background/clouds1.png" id="3_o3et6"]
+[ext_resource type="Texture2D" uid="uid://b6suaeex075ig" path="res://background/background3.png" id="2_hhkvd"]
+[ext_resource type="Texture2D" uid="uid://ktem7bvrm10j" path="res://background/background4.png" id="3_wg2qp"]
+[ext_resource type="Texture2D" uid="uid://cud2ucdenf5xo" path="res://background/background1.png" id="4_aspxu"]
+[ext_resource type="Texture2D" uid="uid://jpfa7vgoh0n6" path="res://background/background2.png" id="5_q43vd"]
 
 [node name="Background" type="Node2D"]
 
@@ -16,19 +18,37 @@ repeat_times = 3
 texture = ExtResource("1_sr87d")
 
 [node name="ParallaxClouds" type="Parallax2D" parent="."]
-scroll_scale = Vector2(0.5, 0.5)
+scroll_scale = Vector2(0.2, 0.2)
 scroll_offset = Vector2(0, 180)
 repeat_size = Vector2(640, 0)
 repeat_times = 3
 
 [node name="Sprite2D" type="Sprite2D" parent="ParallaxClouds"]
-texture = ExtResource("2_l7p78")
+texture = ExtResource("2_hhkvd")
 
 [node name="ParallaxClouds2" type="Parallax2D" parent="."]
-scroll_scale = Vector2(0.8, 0.8)
+scroll_scale = Vector2(0.4, 0.4)
 scroll_offset = Vector2(0, 180)
 repeat_size = Vector2(640, 0)
 repeat_times = 3
 
 [node name="Sprite2D" type="Sprite2D" parent="ParallaxClouds2"]
-texture = ExtResource("3_o3et6")
+texture = ExtResource("3_wg2qp")
+
+[node name="ParallaxFG" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.5, 0.5)
+repeat_size = Vector2(640, 0)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxFG"]
+texture = ExtResource("4_aspxu")
+offset = Vector2(0, 150)
+
+[node name="ParallaxMiddle" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.6, 0.6)
+repeat_size = Vector2(640, 0)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxMiddle"]
+texture = ExtResource("5_q43vd")
+offset = Vector2(0, 150)

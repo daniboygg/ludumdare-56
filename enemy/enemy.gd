@@ -1,8 +1,8 @@
 class_name Enemy
 extends CharacterBody2D
 
-@export var speed := 200.0
-@export var jump_velocity: float = -300.0
+@export var speed := 250.0
+@export var jump_velocity: float = -350.0
 @export var cauldron: Cauldron
 @export var finish: FinishZone
 

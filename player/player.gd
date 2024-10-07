@@ -2,8 +2,8 @@ extends CharacterBody2D
 
 @export var cauldron: Cauldron
 @export var finish: FinishZone
-@export var speed := 300.0
-@export var jump_velocity: float = -300.0
+@export var speed := 250.0
+@export var jump_velocity: float = -350.0
 
 @onready var camera: Camera2D = $Camera2D
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
