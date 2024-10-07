@@ -38,4 +38,4 @@ position = Vector2(331, 250)
 
 [node name="JumpPoint" parent="." instance=ExtResource("7_rm0kn")]
 position = Vector2(218, 275)
-radious = 33.66
+radious = 17.0

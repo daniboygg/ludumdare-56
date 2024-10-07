@@ -1,7 +1,8 @@
-[gd_scene load_steps=7 format=3 uid="uid://hil4tgkakgvh"]
+[gd_scene load_steps=8 format=3 uid="uid://hil4tgkakgvh"]
 
 [ext_resource type="Script" path="res://player/player.gd" id="1_r8rit"]
 [ext_resource type="Texture2D" uid="uid://bphap4kuy633q" path="res://player/character.png" id="2_bs0xc"]
+[ext_resource type="PackedScene" uid="uid://b6oc0ug6bxrmv" path="res://fx/fx_coins.tscn" id="3_x4vkn"]
 
 [sub_resource type="Animation" id="Animation_77d55"]
 length = 0.001
@@ -79,3 +80,5 @@ offset_left = -19.0
 offset_top = -60.0
 offset_right = 21.0
 offset_bottom = -37.0
+
+[node name="CPUParticles2D" parent="." instance=ExtResource("3_x4vkn")]

@@ -1,0 +1,29 @@
+[gd_scene load_steps=3 format=3 uid="uid://b6oc0ug6bxrmv"]
+
+[ext_resource type="Texture2D" uid="uid://cw16i37n2cuby" path="res://ui/coin.png" id="1_hplcc"]
+
+[sub_resource type="Curve" id="Curve_p8acg"]
+max_value = 0.8
+_data = [Vector2(0.0128205, 0.430769), 0.0, 0.0, 0, 0, Vector2(0.440171, 0.8), -1.18681, 0.0, 0, 0]
+point_count = 2
+
+[node name="CPUParticles2D" type="CPUParticles2D"]
+emitting = false
+amount = 20
+lifetime = 1.5
+one_shot = true
+explosiveness = 0.8
+randomness = 0.3
+lifetime_randomness = 0.3
+local_coords = true
+texture = ExtResource("1_hplcc")
+emission_shape = 1
+emission_sphere_radius = 8.0
+particle_flag_align_y = true
+direction = Vector2(0, -1)
+spread = 10.0
+initial_velocity_min = 400.0
+initial_velocity_max = 450.0
+scale_amount_curve = SubResource("Curve_p8acg")
+hue_variation_min = 1.0
+hue_variation_max = 1.0

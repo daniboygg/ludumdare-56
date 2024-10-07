@@ -9,8 +9,8 @@
 texture_filter = 1
 script = ExtResource("1_n7jq3")
 
-[node name="RandomJump" type="Timer" parent="."]
-one_shot = true
+[node name="CoyoteTimer" type="Timer" parent="."]
+wait_time = 0.2
 
 [node name="DropTimeout" type="Timer" parent="."]
 wait_time = 0.5
@@ -32,5 +32,3 @@ offset_right = 22.0
 offset_bottom = -26.0
 text = "asdf"
 horizontal_alignment = 1
-
-[connection signal="timeout" from="RandomJump" to="." method="_on_random_jump_timeout"]

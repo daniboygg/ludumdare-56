@@ -6,19 +6,20 @@ extends CharacterBody2D
 @export var cauldron: Cauldron
 @export var finish: FinishZone
 
-@onready var random_jump: Timer = $RandomJump
+@onready var coyote_timer: Timer = $CoyoteTimer
+var can_trigger_coyote_time := true
+var already_jumped := false
 @onready var drop_timeout: Timer = $DropTimeout
 @onready var label: Label = $Label
 
-var schedule_jump := false
 var is_cauldron_picked := false
+var last_global_position := Vector2.ZERO
+var physics_stucked := 0
 
 enum EnemyState {CHASING_CAULDRON, CHAISING_FINISH}
 var state: EnemyState = EnemyState.CHASING_CAULDRON
 
 func _ready() -> void:
-	random_jump.wait_time = randf_range(1.0, 3.0)
-	random_jump.start()
 	assert(finish)
 	finish.reached.connect(_on_finish_entered)
 	cauldron.picked.connect(_on_cauldron_picked)
@@ -27,13 +28,14 @@ func _physics_process(delta: float) -> void:
 	# Add the gravity.
 	if not is_on_floor():
 		velocity += get_gravity() * delta
+		if can_trigger_coyote_time:
+			coyote_timer.start()
+			can_trigger_coyote_time = false
+		else:
+			can_trigger_coyote_time = true
+			already_jumped = false
+			coyote_timer.stop()
 
-	if schedule_jump: # and is_on_floor():
-		velocity.y = jump_velocity
-		schedule_jump = false
-		random_jump.wait_time = randf_range(0.0, 5.0)
-		random_jump.start()
-	
 	match state:
 		EnemyState.CHASING_CAULDRON:
 			chase_cauldron()
@@ -44,6 +46,32 @@ func _physics_process(delta: float) -> void:
 
 	move_and_slide()
 	move_cauldron_if_needed()
+	
+	if global_position == last_global_position and last_global_position != null:
+		physics_stucked += 1
+		if physics_stucked > 10:
+			jump_if_possible()
+			physics_stucked = 0
+	else:
+		last_global_position = global_position
+
+
+func jump_if_possible():
+	# if we are stucked we try to jump
+	if not already_jumped and is_on_coyote_floor():
+		velocity.y = jump_velocity
+		already_jumped = true
+		physics_stucked = 0
+
+	
+func force_jump():
+	velocity.y = jump_velocity
+	already_jumped = true
+	physics_stucked = 0
+
+
+func is_on_coyote_floor() -> bool:
+	return is_on_floor() or (coyote_timer.time_left > 0 and not already_jumped)
 
 
 func chase_cauldron():
@@ -64,7 +92,7 @@ func move(direction: Vector2):
 		velocity.x = direction.x * speed * handicap
 	else:
 		velocity.x = move_toward(velocity.x, 0, speed)
-	label.text = "%s" % round(velocity.x)
+	label.text = "%s %s" % [round(velocity.x), physics_stucked]
 
 
 func pick_cauldron():
@@ -92,10 +120,6 @@ func get_player() -> CharacterBody2D:
 	var nodes = get_tree().get_nodes_in_group("player")
 	assert(len(nodes) == 1)
 	return nodes[0]
-
-
-func _on_random_jump_timeout() -> void:
-	schedule_jump = true
 
 
 func _on_finish_entered(body: Node2D) -> void:

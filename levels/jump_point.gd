@@ -29,7 +29,7 @@ func jump_clue_to_enemy(body: Node2D):
 	if body != enemy:
 		return
 		
-	enemy.schedule_jump = true
+	enemy.force_jump()
 
 
 func get_enemy() -> Enemy:

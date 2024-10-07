@@ -13,6 +13,7 @@ var already_jumped := false
 @onready var drop_timeout: Timer = $DropTimeout
 var is_cauldron_picked := false
 @onready var label: Label = $Label
+@onready var cpu_particles_2d: CPUParticles2D = $CPUParticles2D
 
 const HEIGHT := 360
 const WIDTH := 640
@@ -67,6 +68,9 @@ func _physics_process(delta: float) -> void:
 		
 	if Input.is_action_just_pressed("ui_reset"):
 		global_position = initial_post
+		
+	if Input.is_action_just_pressed("ui_spark"):
+		cpu_particles_2d.emitting = true
 	
 func is_on_coyote_floor():
 	return is_on_floor() or (coyote_timer.time_left > 0 and not already_jumped)

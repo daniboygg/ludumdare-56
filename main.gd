@@ -4,6 +4,7 @@ extends Node
 
 @onready var message_timeout: Timer = $MessageTimeout
 @onready var world: Node2D = $World
+@onready var money: Label = %Money
 @onready var label: Label = %Label
 @onready var end_game_message: CenterContainer = %EndGameMessage
 
@@ -16,7 +17,9 @@ func _ready() -> void:
 	
 	Globals.win.connect(_on_win)
 	Globals.lose.connect(_on_lose)
+	Globals.money_changed.connect(_on_money_changed)
 	
+	set_money()
 	end_game_message.visible = false
 
 
@@ -48,7 +51,13 @@ func _on_lose():
 	label.text = "YOU LOSE"
 	end_game_message.visible = true
 	message_timeout.start()
+	
+func set_money():
+	money.text = "COINS: %s" % Globals.money
 
 
 func _on_message_timeout_timeout() -> void:
 	next_scene()
+
+func _on_money_changed():
+	set_money()
