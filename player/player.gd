@@ -12,6 +12,7 @@ var can_trigger_coyote_time := true
 var already_jumped := false
 @onready var drop_timeout: Timer = $DropTimeout
 var is_cauldron_picked := false
+@onready var knockback_timeout: Timer = $KnockbackTimeout
 @onready var label: Label = $Label
 @onready var cpu_particles_2d: CPUParticles2D = $CPUParticles2D
 
@@ -49,15 +50,7 @@ func _physics_process(delta: float) -> void:
 		velocity.y = jump_velocity
 		already_jumped = true
 
-	# Get the input direction and handle the movement/deceleration.
-	# As good practice, you should replace UI actions with custom gameplay actions.
-	var direction := Input.get_axis("ui_left", "ui_right")
-	if direction:
-		animation_player.play("move")
-		velocity.x = direction * speed
-	else:
-		velocity.x = move_toward(velocity.x, 0, speed)
-		animation_player.stop()
+	move()
 	label.text = "%s" % round(velocity.x)
 
 	move_and_slide()
@@ -81,6 +74,29 @@ func move_camera():
 	camera.global_position.y = global_position.y - HEIGHT / 5
 
 
+func move():
+	if knockback_timeout.time_left > 0:
+		return
+	
+	# Get the input direction and handle the movement/deceleration.
+	# As good practice, you should replace UI actions with custom gameplay actions.
+	var direction := Input.get_axis("ui_left", "ui_right")
+	if direction:
+		animation_player.play("move")
+		velocity.x = direction * speed
+	else:
+		velocity.x = move_toward(velocity.x, 0, speed)
+		animation_player.stop()
+
+
+func knockback(direction: Vector2):
+	knockback_timeout.start()
+	velocity = Vector2(
+		direction.x * 200,
+		-get_gravity().y * 0.4,
+	)
+
+
 func pick_cauldron():
 	if not drop_timeout.is_stopped():
 		return
@@ -98,6 +114,21 @@ func move_cauldron_if_needed():
 	if is_cauldron_picked:
 		cauldron.global_position.x = global_position.x
 		cauldron.global_position.y = global_position.y - 32
+	
+
+func steal_cauldron():
+	var enemy := get_enemy()
+	if enemy.is_cauldron_picked:
+		enemy.drop_cauldron()
+		enemy.cauldron.lose_money()
+		var direction := global_position.direction_to(enemy.global_position)
+		enemy.knockback(direction)
+
+
+func get_enemy() -> Enemy:
+	var nodes = get_tree().get_nodes_in_group("enemy")
+	assert(len(nodes) == 1)
+	return nodes[0]
 
 
 func _on_finish_entered(body: Node2D) -> void:
@@ -108,3 +139,9 @@ func _on_finish_entered(body: Node2D) -> void:
 func _on_cauldron_picked(body: Variant) -> void:
 	if body == self:
 		pick_cauldron()
+
+
+func _on_steal_area_body_entered(body: Node2D) -> void:
+	if body == get_enemy():
+		steal_cauldron()
+		

@@ -3,6 +3,8 @@ extends CharacterBody2D
 
 signal picked(body)
 
+@onready var cpu_particles_2d: CPUParticles2D = $CPUParticles2D
+
 var is_picked_up := false
 
 
@@ -14,6 +16,12 @@ func _physics_process(delta: float) -> void:
 		velocity += get_gravity() * delta
 		
 	move_and_slide()
+
+
+func lose_money():
+	cpu_particles_2d.amount = randi_range(10, 15)
+	cpu_particles_2d.emitting = true
+	velocity = -get_gravity() * 0.5
 
 
 func _on_area_2d_body_entered(body: Node2D) -> void:

@@ -10,13 +10,18 @@ extends CharacterBody2D
 var can_trigger_coyote_time := true
 var already_jumped := false
 @onready var drop_timeout: Timer = $DropTimeout
-@onready var label: Label = $Label
+@onready var cpu_particles_2d: CPUParticles2D = $CPUParticles2D
+
+@onready var label: Label = $Debug/Label
+@onready var line_2d: Line2D = $Debug/Line2D
+
+@onready var knockback_timeout: Timer = $knockbackTimeout
 
 var is_cauldron_picked := false
 var last_global_position := Vector2.ZERO
 var physics_stucked := 0
 
-enum EnemyState {CHASING_CAULDRON, CHAISING_FINISH}
+enum EnemyState {CHASING_CAULDRON, CHASING_FINISH}
 var state: EnemyState = EnemyState.CHASING_CAULDRON
 
 func _ready() -> void:
@@ -39,7 +44,7 @@ func _physics_process(delta: float) -> void:
 	match state:
 		EnemyState.CHASING_CAULDRON:
 			chase_cauldron()
-		EnemyState.CHAISING_FINISH:
+		EnemyState.CHASING_FINISH:
 			chase_finish()
 		var value:
 			assert(false, "Incorrect state %s" % value )
@@ -84,14 +89,25 @@ func chase_finish():
 	move(direction)
 
 
+func knockback(direction: Vector2):
+	knockback_timeout.start()
+	velocity = Vector2(
+		direction.x * 200,
+		-get_gravity().y * 0.4,
+	)
+
+
 func move(direction: Vector2):
 	var handicap := 1.0
 	if is_cauldron_picked:
-		handicap = 0.8
-	if direction.x:
-		velocity.x = direction.x * speed * handicap
-	else:
-		velocity.x = move_toward(velocity.x, 0, speed)
+		handicap = 0.6
+
+	if knockback_timeout.time_left == 0:
+		if direction.x:
+			velocity.x = direction.x * speed * handicap
+		else:
+			velocity.x = move_toward(velocity.x, 0, speed)
+			
 	label.text = "%s %s" % [round(velocity.x), physics_stucked]
 
 
@@ -100,7 +116,7 @@ func pick_cauldron():
 		return
 	cauldron.is_picked_up = true
 	is_cauldron_picked = true
-	state = EnemyState.CHAISING_FINISH
+	state = EnemyState.CHASING_FINISH
 	
 	
 func drop_cauldron():
@@ -114,6 +130,14 @@ func move_cauldron_if_needed():
 	if is_cauldron_picked:
 		cauldron.global_position.x = global_position.x
 		cauldron.global_position.y = global_position.y - 32
+		
+func steal_cauldron():
+	var player := get_player()
+	if player.is_cauldron_picked:
+		player.drop_cauldron()
+		player.cauldron.lose_money()
+		var direction := global_position.direction_to(player.global_position)
+		player.knockback(direction)
 
 
 func get_player() -> CharacterBody2D:
@@ -130,3 +154,8 @@ func _on_finish_entered(body: Node2D) -> void:
 func _on_cauldron_picked(body: Variant) -> void:
 	if body == self:
 		pick_cauldron()
+
+
+func _on_steal_area_body_entered(body: Node2D) -> void:
+	if body == get_player():
+		steal_cauldron()

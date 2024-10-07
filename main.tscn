@@ -11,7 +11,7 @@ script = ExtResource("1_xc5j1")
 levels = Array[PackedScene]([ExtResource("2_6v76c"), ExtResource("3_r2v0h"), ExtResource("4_wkxvn"), ExtResource("5_cr5tn")])
 
 [node name="MessageTimeout" type="Timer" parent="."]
-wait_time = 5.0
+wait_time = 2.5
 one_shot = true
 
 [node name="World" type="Node2D" parent="."]

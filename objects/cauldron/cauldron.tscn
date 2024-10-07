@@ -1,7 +1,8 @@
-[gd_scene load_steps=5 format=3 uid="uid://df60wf70epd2v"]
+[gd_scene load_steps=6 format=3 uid="uid://df60wf70epd2v"]
 
 [ext_resource type="Script" path="res://objects/cauldron/cauldron.gd" id="1_yqu8i"]
 [ext_resource type="Texture2D" uid="uid://yu7w2h85s7kj" path="res://objects/cauldron/cauldroun.png" id="2_n060h"]
+[ext_resource type="PackedScene" uid="uid://b6oc0ug6bxrmv" path="res://fx/fx_coins.tscn" id="3_3il5l"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_dlbm7"]
 radius = 20.0
@@ -18,10 +19,10 @@ script = ExtResource("1_yqu8i")
 position = Vector2(0, -16)
 texture = ExtResource("2_n060h")
 
-[node name="Area2D" type="Area2D" parent="."]
+[node name="PickupArea" type="Area2D" parent="."]
 position = Vector2(0, -16)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PickupArea"]
 shape = SubResource("CircleShape2D_dlbm7")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
@@ -29,4 +30,8 @@ position = Vector2(0, -10)
 shape = SubResource("CircleShape2D_awyqd")
 debug_color = Color(0.7, 0.49, 0.49, 0.419608)
 
-[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[node name="CPUParticles2D" parent="." instance=ExtResource("3_3il5l")]
+position = Vector2(0, -16)
+amount = 10
+
+[connection signal="body_entered" from="PickupArea" to="." method="_on_area_2d_body_entered"]
