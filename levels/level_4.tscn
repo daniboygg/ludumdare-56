@@ -23,9 +23,9 @@ initial_money = 400
 
 [node name="Player" parent="." node_paths=PackedStringArray("cauldron", "finish") instance=ExtResource("4_bdv40")]
 position = Vector2(26, 304)
-jump_velocity = null
 cauldron = NodePath("../Cauldron")
 finish = NodePath("../FinishPlayer")
+jump_velocity = null
 
 [node name="Enemy" parent="." node_paths=PackedStringArray("cauldron", "finish") instance=ExtResource("5_xjprp")]
 position = Vector2(2711, 301)
