@@ -11,6 +11,7 @@ var can_trigger_coyote_time := true
 var already_jumped := false
 @onready var drop_timeout: Timer = $DropTimeout
 @onready var cpu_particles_2d: CPUParticles2D = $CPUParticles2D
+@onready var debug: Node2D = $Debug
 
 @onready var label: Label = $Debug/Label
 
@@ -27,6 +28,8 @@ func _ready() -> void:
 	assert(finish)
 	finish.reached.connect(_on_finish_entered)
 	cauldron.picked.connect(_on_cauldron_picked)
+	Globals.debug_changed.connect(_on_debug_changed)
+	set_debug(false)
 
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
@@ -143,6 +146,10 @@ func get_player() -> CharacterBody2D:
 	var nodes = get_tree().get_nodes_in_group("player")
 	assert(len(nodes) == 1)
 	return nodes[0]
+	
+
+func set_debug(value: bool):
+	debug.visible = value
 
 
 func _on_finish_entered(body: Node2D) -> void:
@@ -158,3 +165,7 @@ func _on_cauldron_picked(body: Variant) -> void:
 func _on_steal_area_body_entered(body: Node2D) -> void:
 	if body == get_player():
 		steal_cauldron()
+
+
+func _on_debug_changed():
+	set_debug(Globals.debug)

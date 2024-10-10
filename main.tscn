@@ -14,11 +14,15 @@ levels = Array[PackedScene]([ExtResource("2_6v76c"), ExtResource("3_r2v0h"), Ext
 wait_time = 2.5
 one_shot = true
 
+[node name="StartTimeout" type="Timer" parent="."]
+one_shot = true
+
 [node name="World" type="Node2D" parent="."]
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 
 [node name="UI" type="Control" parent="CanvasLayer"]
+texture_filter = 1
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -35,9 +39,9 @@ grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
-theme_override_constants/margin_left = 20
+theme_override_constants/margin_left = 10
 theme_override_constants/margin_top = 10
-theme_override_constants/margin_right = 20
+theme_override_constants/margin_right = 10
 theme_override_constants/margin_bottom = 10
 
 [node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/UI/MarginContainer"]
@@ -53,6 +57,26 @@ layout_mode = 2
 size_flags_horizontal = 4
 theme_override_font_sizes/font_size = 16
 text = "COINS: 100"
+
+[node name="MarginContainer2" type="MarginContainer" parent="CanvasLayer/UI"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/UI/MarginContainer2"]
+layout_mode = 2
+size_flags_horizontal = 8
+
+[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer/UI/MarginContainer2/VBoxContainer"]
+layout_mode = 2
+
+[node name="CheckButton" type="CheckButton" parent="CanvasLayer/UI/MarginContainer2/VBoxContainer/PanelContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Enable debug"
 
 [node name="EndGameMessage" type="CenterContainer" parent="CanvasLayer/UI"]
 unique_name_in_owner = true
@@ -71,4 +95,24 @@ theme_override_constants/outline_size = 10
 theme_override_font_sizes/font_size = 64
 text = "YOU WIN"
 
+[node name="StartGameMessage" type="CenterContainer" parent="CanvasLayer/UI"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="StartGameLabel" type="Label" parent="CanvasLayer/UI/StartGameMessage"]
+unique_name_in_owner = true
+texture_filter = 1
+layout_mode = 2
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 64
+text = "5
+"
+
 [connection signal="timeout" from="MessageTimeout" to="." method="_on_message_timeout_timeout"]
+[connection signal="timeout" from="StartTimeout" to="." method="_on_start_timeout_timeout"]
+[connection signal="toggled" from="CanvasLayer/UI/MarginContainer2/VBoxContainer/PanelContainer/CheckButton" to="." method="_on_check_button_toggled"]
