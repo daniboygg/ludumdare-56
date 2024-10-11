@@ -1,14 +1,53 @@
-[gd_scene load_steps=3 format=3 uid="uid://5r5dt6jsmn7m"]
+[gd_scene load_steps=3 format=3 uid="uid://c38qxhe2dra7a"]
 
-[ext_resource type="Script" path="res://levels/jump_point.gd" id="1_l2keo"]
+[sub_resource type="GDScript" id="GDScript_ods80"]
+script/source = "@tool
+class_name JumpPoint
+extends Area2D
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_cbpmy"]
+@export var radious := 10.0:
+	set(new_radious):
+		radious = new_radious
+		set_radious()
+@onready var collision_shape_2d: CollisionShape2D = $CollisionShape2D
+
+
+func _ready() -> void:
+	var shape := CircleShape2D.new()
+	shape.radius = radious
+	collision_shape_2d.shape = shape
+	
+func _process(delta: float) -> void:
+	pass
+	
+
+func set_radious():
+	if collision_shape_2d:
+		var shape = collision_shape_2d.shape as CircleShape2D
+		shape.radius = radious
+	
+
+func jump_clue_to_enemy(body: Node2D):
+	var enemy := get_enemy()
+	if body != enemy:
+		return
+		
+	#enemy.force_jump()
+
+
+func get_enemy() -> Enemy:
+	var nodes = get_tree().get_nodes_in_group(\"enemy\")
+	assert(len(nodes) == 1)
+	return nodes[0]
+"
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_2ld7u"]
 
 [node name="JumpPoint" type="Area2D"]
-script = ExtResource("1_l2keo")
+script = SubResource("GDScript_ods80")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-shape = SubResource("CircleShape2D_cbpmy")
+shape = SubResource("CircleShape2D_2ld7u")
 debug_color = Color(0, 0.7, 0.0466666, 0.258824)
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
