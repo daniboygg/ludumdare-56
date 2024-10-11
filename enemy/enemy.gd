@@ -86,7 +86,7 @@ func move():
 	var next_position: Vector2 = navigation_agent_2d.get_next_path_position()
 	var direction := global_position.direction_to(next_position)
 	var distance := global_position.distance_to(next_position)
-	var is_near_height_obstacle = distance < 50 and next_position.y < global_position.y - 30
+	var is_near_height_obstacle = distance < 100 and next_position.y < global_position.y - 20
 	if is_near_height_obstacle or is_on_coyote_time():
 		jump()
 	else:
