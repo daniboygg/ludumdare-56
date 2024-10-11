@@ -27,6 +27,7 @@ var state: EnemyState = EnemyState.CHASING_CAULDRON
 const SKIP_FRAMES = 10
 var frames_count = 0
 
+var initial_posisiton: Vector2 = Vector2.ZERO
 
 func _ready() -> void:
 	assert(finish)
@@ -34,7 +35,8 @@ func _ready() -> void:
 	cauldron.picked.connect(_on_cauldron_picked)
 	Globals.debug_changed.connect(_on_debug_changed)
 	NavigationServer2D.map_changed.connect(_on_navigation_ready)
-	set_debug(true)
+	initial_posisiton = global_position
+	set_debug(false)
 	
 	
 func _physics_process(delta: float) -> void:
@@ -61,6 +63,9 @@ func _physics_process(delta: float) -> void:
 
 	move_and_slide()
 	move_cauldron_if_needed()
+	
+	if global_position.y > 500:
+		global_position = initial_posisiton
 
 
 func chase_cauldron():

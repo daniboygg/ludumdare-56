@@ -19,12 +19,12 @@ var is_cauldron_picked := false
 const HEIGHT := 360
 const WIDTH := 640
 
-var initial_post: Vector2 = Vector2.ZERO
+var initial_posisiton: Vector2 = Vector2.ZERO
 
 func _ready() -> void:
 	assert(camera != null, "You must set a camera")
 	move_camera()
-	initial_post = global_position
+	initial_posisiton = global_position
 	assert(finish)
 	finish.reached.connect(_on_finish_entered)
 	cauldron.picked.connect(_on_cauldron_picked)
@@ -60,10 +60,13 @@ func _physics_process(delta: float) -> void:
 		drop_cauldron()
 		
 	if Input.is_action_just_pressed("ui_reset"):
-		global_position = initial_post
+		global_position = initial_posisiton
 		
 	if Input.is_action_just_pressed("ui_spark"):
 		cpu_particles_2d.emitting = true
+		
+	if global_position.y > 500:
+		global_position = initial_posisiton
 
 
 func is_on_coyote_floor():
