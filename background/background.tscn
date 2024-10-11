@@ -3,7 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://darqy2w7i7tth" path="res://background/background.png" id="1_sr87d"]
 
 [node name="Background" type="Node2D"]
-position = Vector2(0, 180)
+position = Vector2(0, 140)
 
 [node name="ParallaxBG" type="Parallax2D" parent="."]
 scroll_scale = Vector2(0, 0)
