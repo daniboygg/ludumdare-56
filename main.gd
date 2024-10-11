@@ -23,9 +23,6 @@ func _ready() -> void:
 	Globals.money_changed.connect(_on_money_changed)
 	
 	set_money()
-	end_game_message.visible = false
-	stop_game()
-	
 	next_scene()
 	
 
@@ -56,6 +53,7 @@ func next_scene():
 	current_instance = new_instance
 	end_game_message.visible = false
 	
+	stop_game()
 	timeout = initial_timeout
 	start_game_label.text = str(timeout)
 	start_timeout.start()
