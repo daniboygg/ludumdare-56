@@ -64,12 +64,24 @@ func _physics_process(delta: float) -> void:
 		
 	if Input.is_action_just_pressed("ui_spark"):
 		cpu_particles_2d.emitting = true
-	
+
+
 func is_on_coyote_floor():
 	return is_on_floor() or (coyote_timer.time_left > 0 and not already_jumped)
 
 
+var last_position := Vector2.ZERO
 func move_camera():
+	if global_position.y > 450:
+		if last_position != Vector2.ZERO:
+			camera.global_position = last_position
+			return
+		else:
+			last_position.x = global_position.x + WIDTH / 5
+			last_position.y = global_position.y - HEIGHT / 5
+	else:
+		last_position = Vector2.ZERO
+		
 	camera.global_position.x = global_position.x + WIDTH / 5
 	camera.global_position.y = global_position.y - HEIGHT / 5
 
